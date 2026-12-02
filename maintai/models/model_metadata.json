@@ -1,0 +1,159 @@
+{
+  "trained_utc": "2026-11-24T05:34:03+00:00",
+  "features_in_order": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "excluded_from_inputs": [
+    "UDI",
+    "Product ID",
+    "Machine failure",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "target_definition": "Machine failure == 1 (dataset's binary failure label; NOT a time-to-failure / RUL forecast)",
+  "package_versions": {
+    "python": "3.12.3",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  },
+  "model_version": "1.0.0",
+  "model_name": "random_forest",
+  "feature_set": "engineered",
+  "hyperparameters": {
+    "class_weight": null,
+    "max_depth": 8,
+    "max_features": 0.5,
+    "min_samples_leaf": 1
+  },
+  "threshold": 0.11179708889442577,
+  "threshold_policy": "maximise F2 on validation data (project-defined assumption: a missed failure is costlier than a false alarm; not a real industrial cost)",
+  "risk_bands": {
+    "definition": "project-defined, relative to threshold t",
+    "Low": "p < 0.5*t",
+    "Elevated": "0.5*t <= p < t",
+    "High": "p >= t (flagged)"
+  },
+  "risk_band_factor": 0.5,
+  "selection_rule": "highest validation AP; ties within 0.01 broken by tuned CV AP",
+  "random_seed": 42,
+  "split": {
+    "fractions": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "train_rows": 6999,
+    "train_positives": 237
+  },
+  "tuning_budget": {
+    "n_iter": 15,
+    "cv_folds": 5,
+    "scorer": "average_precision"
+  },
+  "dataset": {
+    "source_used": "fallback-mirror",
+    "is_official_source": false,
+    "sha256": "59db4f1d9c34c58136d89e5a006ec190dcea19e9dbea74f6b3b0c6f22a44d183"
+  },
+  "validation_metrics": {
+    "n": 1500,
+    "positives": 51,
+    "threshold": 0.11179708889442577,
+    "tp": 45,
+    "fp": 12,
+    "tn": 1437,
+    "fn": 6,
+    "precision": 0.7894736842105263,
+    "recall": 0.8823529411764706,
+    "specificity": 0.9917184265010351,
+    "f1": 0.8333333333333333,
+    "f2": 0.8620689655172415,
+    "balanced_accuracy": 0.9370356838387528,
+    "accuracy_(not_primary)": 0.988,
+    "average_precision": 0.9188537735401027,
+    "roc_auc": 0.9892420736410505,
+    "prevalence": 0.034
+  },
+  "calibration_validation": {
+    "brier": 0.006380196260001658,
+    "brier_of_constant_prevalence_forecast": 0.032844000000000005
+  },
+  "feature_ranges_train": {
+    "Air temperature [K]": [
+      295.3,
+      304.5
+    ],
+    "Process temperature [K]": [
+      305.7,
+      313.8
+    ],
+    "Rotational speed [rpm]": [
+      1168.0,
+      2886.0
+    ],
+    "Torque [Nm]": [
+      3.8,
+      76.6
+    ],
+    "Tool wear [min]": [
+      0.0,
+      253.0
+    ]
+  },
+  "score_semantics": "predicted failure score from the fitted classifier; calibration evaluated on validation only (see calibration_validation)",
+  "test_metrics": {
+    "n": 1501,
+    "positives": 51,
+    "threshold": 0.11179708889442577,
+    "tp": 46,
+    "fp": 14,
+    "tn": 1436,
+    "fn": 5,
+    "precision": 0.7666666666666667,
+    "recall": 0.9019607843137255,
+    "specificity": 0.9903448275862069,
+    "f1": 0.8288288288288289,
+    "f2": 0.8712121212121212,
+    "balanced_accuracy": 0.9461528059499662,
+    "accuracy_(not_primary)": 0.9873417721518988,
+    "average_precision": 0.9342483443881728,
+    "roc_auc": 0.9899932386747803,
+    "prevalence": 0.03397734843437708
+  },
+  "test_bootstrap_ci95": {
+    "precision": [
+      0.6606670168067227,
+      0.8656965174129353
+    ],
+    "recall": [
+      0.8163265306122449,
+      0.9777777777777777
+    ],
+    "f1": [
+      0.749945652173913,
+      0.9007667973316827
+    ],
+    "average_precision": [
+      0.8724843351692868,
+      0.9822897681122499
+    ],
+    "roc_auc": [
+      0.976734131915807,
+      0.9990764255358733
+    ],
+    "balanced_accuracy": [
+      0.902860640967369,
+      0.9836041229497595
+    ]
+  }
+}

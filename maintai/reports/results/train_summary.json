@@ -1,0 +1,29 @@
+{
+  "feature_set_chosen": "engineered",
+  "chosen_model": "random_forest",
+  "threshold": 0.11179708889442577,
+  "validation_metrics": {
+    "n": 1500,
+    "positives": 51,
+    "threshold": 0.11179708889442577,
+    "tp": 45,
+    "fp": 12,
+    "tn": 1437,
+    "fn": 6,
+    "precision": 0.7894736842105263,
+    "recall": 0.8823529411764706,
+    "specificity": 0.9917184265010351,
+    "f1": 0.8333333333333333,
+    "f2": 0.8620689655172415,
+    "balanced_accuracy": 0.9370356838387528,
+    "accuracy_(not_primary)": 0.988,
+    "average_precision": 0.9188537735401027,
+    "roc_auc": 0.9892420736410505,
+    "prevalence": 0.034
+  },
+  "calibration": {
+    "brier": 0.006380196260001658,
+    "brier_of_constant_prevalence_forecast": 0.032844000000000005
+  },
+  "runtime_s": 261.4
+}

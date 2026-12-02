@@ -1,0 +1,357 @@
+{
+  "model": "random_forest",
+  "frozen_threshold": 0.11179708889442577,
+  "model_sha256": "23b13f4dc252f4fcb43db0317f75a83ea989e0a15bb91fddee51c1dd06319056",
+  "test_metrics": {
+    "n": 1501,
+    "positives": 51,
+    "threshold": 0.11179708889442577,
+    "tp": 46,
+    "fp": 14,
+    "tn": 1436,
+    "fn": 5,
+    "precision": 0.7666666666666667,
+    "recall": 0.9019607843137255,
+    "specificity": 0.9903448275862069,
+    "f1": 0.8288288288288289,
+    "f2": 0.8712121212121212,
+    "balanced_accuracy": 0.9461528059499662,
+    "accuracy_(not_primary)": 0.9873417721518988,
+    "average_precision": 0.9342483443881728,
+    "roc_auc": 0.9899932386747803,
+    "prevalence": 0.03397734843437708
+  },
+  "test_bootstrap_ci95": {
+    "precision": [
+      0.6606670168067227,
+      0.8656965174129353
+    ],
+    "recall": [
+      0.8163265306122449,
+      0.9777777777777777
+    ],
+    "f1": [
+      0.749945652173913,
+      0.9007667973316827
+    ],
+    "average_precision": [
+      0.8724843351692868,
+      0.9822897681122499
+    ],
+    "roc_auc": [
+      0.976734131915807,
+      0.9990764255358733
+    ],
+    "balanced_accuracy": [
+      0.902860640967369,
+      0.9836041229497595
+    ]
+  },
+  "test_calibration": {
+    "brier": 0.0052760500121501,
+    "brier_of_constant_prevalence_forecast": 0.03282288822774601
+  },
+  "test_reference_dummy": {
+    "n": 1501,
+    "positives": 51,
+    "threshold": 0.5,
+    "tp": 0,
+    "fp": 0,
+    "tn": 1450,
+    "fn": 51,
+    "precision": 0.0,
+    "recall": 0.0,
+    "specificity": 1.0,
+    "f1": 0.0,
+    "f2": 0.0,
+    "balanced_accuracy": 0.5,
+    "accuracy_(not_primary)": 0.966022651565623,
+    "average_precision": 0.03397734843437708,
+    "roc_auc": 0.5,
+    "prevalence": 0.03397734843437708
+  },
+  "test_reference_rules(not_learned)": {
+    "n": 1501,
+    "positives": 51,
+    "threshold": 0.5,
+    "tp": 45,
+    "fp": 0,
+    "tn": 1450,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.8823529411764706,
+    "specificity": 1.0,
+    "f1": 0.9375,
+    "f2": 0.9036144578313253,
+    "balanced_accuracy": 0.9411764705882353,
+    "accuracy_(not_primary)": 0.9960026648900733,
+    "average_precision": 0.8863502762863973,
+    "roc_auc": 0.9411764705882353,
+    "prevalence": 0.03397734843437708
+  },
+  "error_analysis": {
+    "recall_by_failure_mode (post-hoc; modes may overlap)": {
+      "TWF": {
+        "n_failures": 6,
+        "detected": 1,
+        "recall": 0.16666666666666666
+      },
+      "HDF": {
+        "n_failures": 21,
+        "detected": 21,
+        "recall": 1.0
+      },
+      "PWF": {
+        "n_failures": 13,
+        "detected": 13,
+        "recall": 1.0
+      },
+      "OSF": {
+        "n_failures": 14,
+        "detected": 14,
+        "recall": 1.0
+      },
+      "RNF": {
+        "n_failures": 0,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "no_mode_flag": {
+        "n_failures": 0,
+        "detected": 0,
+        "recall": 0.0
+      }
+    },
+    "feature_medians": {
+      "TP": {
+        "Air temperature [K]": 301.65,
+        "Process temperature [K]": 310.5,
+        "Rotational speed [rpm]": 1363.0,
+        "Torque [Nm]": 55.85,
+        "Tool wear [min]": 133.0
+      },
+      "FP": {
+        "Air temperature [K]": 301.75,
+        "Process temperature [K]": 310.35,
+        "Rotational speed [rpm]": 1551.0,
+        "Torque [Nm]": 34.6,
+        "Tool wear [min]": 215.0
+      },
+      "FN": {
+        "Air temperature [K]": 299.7,
+        "Process temperature [K]": 309.3,
+        "Rotational speed [rpm]": 1416.0,
+        "Torque [Nm]": 38.2,
+        "Tool wear [min]": 217.0
+      },
+      "TN": {
+        "Air temperature [K]": 300.0,
+        "Process temperature [K]": 310.1,
+        "Rotational speed [rpm]": 1509.0,
+        "Torque [Nm]": 39.85,
+        "Tool wear [min]": 107.0
+      }
+    },
+    "fn_mode_mix": {
+      "TWF": 5,
+      "HDF": 0,
+      "PWF": 0,
+      "OSF": 0,
+      "RNF": 0
+    },
+    "fn_without_any_mode_flag": 0,
+    "fp_by_type": {
+      "L": 9,
+      "M": 4,
+      "H": 1
+    }
+  },
+  "explainability": {
+    "permutation_raw_top": [
+      {
+        "feature": "Torque [Nm]",
+        "ap_drop_mean": 0.8074,
+        "ap_drop_std": 0.0104
+      },
+      {
+        "feature": "Tool wear [min]",
+        "ap_drop_mean": 0.5121,
+        "ap_drop_std": 0.046
+      },
+      {
+        "feature": "Rotational speed [rpm]",
+        "ap_drop_mean": 0.4904,
+        "ap_drop_std": 0.0164
+      },
+      {
+        "feature": "Air temperature [K]",
+        "ap_drop_mean": 0.4113,
+        "ap_drop_std": 0.0262
+      },
+      {
+        "feature": "Process temperature [K]",
+        "ap_drop_mean": 0.2074,
+        "ap_drop_std": 0.0281
+      },
+      {
+        "feature": "Type",
+        "ap_drop_mean": 0.1007,
+        "ap_drop_std": 0.0324
+      }
+    ],
+    "permutation_transformed_top": [
+      {
+        "feature": "temp_diff_K",
+        "ap_drop_mean": 0.2836,
+        "ap_drop_std": 0.0216
+      },
+      {
+        "feature": "Rotational speed [rpm]",
+        "ap_drop_mean": 0.268,
+        "ap_drop_std": 0.0156
+      },
+      {
+        "feature": "power_W",
+        "ap_drop_mean": 0.1622,
+        "ap_drop_std": 0.0086
+      },
+      {
+        "feature": "strain_ratio",
+        "ap_drop_mean": 0.1151,
+        "ap_drop_std": 0.0077
+      },
+      {
+        "feature": "Tool wear [min]",
+        "ap_drop_mean": 0.0522,
+        "ap_drop_std": 0.0048
+      },
+      {
+        "feature": "Torque [Nm]",
+        "ap_drop_mean": 0.0153,
+        "ap_drop_std": 0.005
+      },
+      {
+        "feature": "strain_minNm",
+        "ap_drop_mean": 0.0079,
+        "ap_drop_std": 0.0058
+      },
+      {
+        "feature": "Air temperature [K]",
+        "ap_drop_mean": 0.0047,
+        "ap_drop_std": 0.0061
+      }
+    ],
+    "shap_global": {
+      "status": "ran",
+      "explainer": "TreeExplainer",
+      "scale": "probability of failure",
+      "n_rows": 500,
+      "reference_data": "validation sample"
+    },
+    "shap_local": {
+      "status": "ran",
+      "explainer": "TreeExplainer",
+      "scale": "probability of failure",
+      "top_contributions": {
+        "TP (score=1.000, thr=0.112)": {
+          "strain_ratio": 0.6401195984446805,
+          "strain_minNm": 0.29312731769424094,
+          "Tool wear [min]": 0.019746403462809224,
+          "Rotational speed [rpm]": 0.01488310925834506,
+          "Type_L": 0.012015856701028086,
+          "temp_diff_K": -0.01191748512085749
+        },
+        "FP (score=0.650, thr=0.112)": {
+          "temp_diff_K": 0.268380530390426,
+          "Rotational speed [rpm]": 0.2638749333068195,
+          "Air temperature [K]": 0.025485482661453333,
+          "Process temperature [K]": 0.019524004449075476,
+          "Torque [Nm]": 0.017849307299918085,
+          "strain_ratio": 0.0063578910343029624
+        },
+        "FN (score=0.002, thr=0.112)": {
+          "strain_ratio": -0.006750661903178011,
+          "power_W": -0.006648936328951987,
+          "temp_diff_K": -0.0044042051841999795,
+          "Rotational speed [rpm]": -0.003974571270404631,
+          "Tool wear [min]": -0.003947567998529452,
+          "Torque [Nm]": -0.0027252440604815056
+        }
+      }
+    },
+    "reference_data": "validation (global) / selected test cases (local)"
+  },
+  "sensitivity_random_split_10_seeds": {
+    "ap": {
+      "mean": 0.916552729184134,
+      "std": 0.03875260842991114
+    },
+    "roc_auc": {
+      "mean": 0.9838830290736984,
+      "std": 0.012809152944758177
+    },
+    "recall@frozen_thr": {
+      "mean": 0.8686274509803923,
+      "std": 0.05313850097824271
+    },
+    "precision@frozen_thr": {
+      "mean": 0.8197903508681339,
+      "std": 0.038346368930947554
+    }
+  },
+  "sensitivity_chronological_split": {
+    "description": "train = first 70% rows in UDI order; evaluated on last 30% (frozen threshold)",
+    "metrics": {
+      "n": 3000,
+      "positives": 61,
+      "threshold": 0.11179708889442577,
+      "tp": 47,
+      "fp": 8,
+      "tn": 2931,
+      "fn": 14,
+      "precision": 0.8545454545454545,
+      "recall": 0.7704918032786885,
+      "specificity": 0.9972779857094249,
+      "f1": 0.810344827586207,
+      "f2": 0.785953177257525,
+      "balanced_accuracy": 0.8838848944940567,
+      "accuracy_(not_primary)": 0.9926666666666667,
+      "average_precision": 0.8469279337001212,
+      "roc_auc": 0.9856620128403215,
+      "prevalence": 0.02033333333333333
+    },
+    "hdf_failures_in_eval_block": 0,
+    "recall_by_mode": {
+      "TWF": {
+        "n_failures": 15,
+        "detected": 3,
+        "recall": 0.2
+      },
+      "HDF": {
+        "n_failures": 0,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "PWF": {
+        "n_failures": 19,
+        "detected": 19,
+        "recall": 1.0
+      },
+      "OSF": {
+        "n_failures": 30,
+        "detected": 30,
+        "recall": 1.0
+      },
+      "RNF": {
+        "n_failures": 0,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "no_mode_flag": {
+        "n_failures": 2,
+        "detected": 0,
+        "recall": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "unit_and_api_tests": "40 passed (pytest, 0 failures)",
+  "live_service_checks": "13/13 passed (real uvicorn + Streamlit servers)",
+  "notebook 01_data_validation_eda.ipynb": "executed, 14 code cells, 0 error outputs",
+  "notebook 02_modeling_experiments.ipynb": "executed, 13 code cells, 0 error outputs",
+  "total_runtime_s": 78,
+  "still_not_done / limitations": "no real-factory validation; thresholds/risk bands project-defined; provenance depends on download source (see PROVENANCE.json)"
+}

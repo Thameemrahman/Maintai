@@ -1,0 +1,5 @@
+model,best_cv_ap,best_params,n_iter,cv_folds,search_seconds
+logistic_regression,0.5119243606459557,"{""C"": 1.4445251022763053, ""class_weight"": null}",15,5,2.8
+random_forest,0.9107292590688475,"{""class_weight"": null, ""max_depth"": 8, ""max_features"": 0.5, ""min_samples_leaf"": 1}",15,5,147.2
+hist_gradient_boosting,0.8828820755539981,"{""class_weight"": null, ""l2_regularization"": 1.8274508859816028, ""learning_rate"": 0.13563092984672628, ""max_iter"": 300, ""max_leaf_nodes"": 38, ""min_samples_leaf"": 14}",15,5,33.0
+svm_rbf,0.7755658803950662,"{""C"": 243.14537412227003, ""class_weight"": null, ""gamma"": 0.023345864076016236}",15,5,17.9

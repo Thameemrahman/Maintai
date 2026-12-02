@@ -1,0 +1,58 @@
+{
+  "api_starts_and_model_loaded": {
+    "passed": true,
+    "detail": ""
+  },
+  "api_model_info_has_threshold_and_test_metrics": {
+    "passed": true,
+    "detail": ""
+  },
+  "api_predict_200": {
+    "passed": true,
+    "detail": "('{\"failure_probability\":0.0007513355433687853,\"predicted_failure\":false,\"threshold\":0.11179708889442577,\"risk_band\":\"Low\",\"warnings\":[]}', '{\"failure_probability\":0.99,\"predicted_failure\":true,\"thres"
+  },
+  "api_high_risk_case_scores_above_low_risk_case": {
+    "passed": true,
+    "detail": "({'failure_probability': 0.99, 'predicted_failure': True, 'threshold': 0.11179708889442577, 'risk_band': 'High', 'warnings': []}, {'failure_probability': 0.0007513355433687853, 'predicted_failure': Fa"
+  },
+  "api_low_case_not_flagged_high_case_flagged": {
+    "passed": true,
+    "detail": "(0.0007513355433687853, 0.99)"
+  },
+  "api_matches_direct_predictor": {
+    "passed": true,
+    "detail": ""
+  },
+  "api_batch_matches_single": {
+    "passed": true,
+    "detail": ""
+  },
+  "api_rejects_outcome_field_422": {
+    "passed": true,
+    "detail": ""
+  },
+  "api_rejects_bad_type_422": {
+    "passed": true,
+    "detail": ""
+  },
+  "api_rejects_negative_torque_422": {
+    "passed": true,
+    "detail": ""
+  },
+  "streamlit_app_loads_without_exception": {
+    "passed": true,
+    "detail": "ElementList()"
+  },
+  "streamlit_predict_shows_score_decision_band_no_exception": {
+    "passed": true,
+    "detail": "['Failure score', 'Decision', 'Risk band (project-defined)', 'Recall', 'Precision', 'Avg. precision', 'ROC-AUC', 'Missed failures']"
+  },
+  "streamlit_predict_shows_chart_controls": {
+    "passed": true,
+    "detail": "['Product type', 'What-if: vary this input', 'Compare with historical machines']"
+  },
+  "streamlit_server_healthy": {
+    "passed": true,
+    "detail": ""
+  }
+}

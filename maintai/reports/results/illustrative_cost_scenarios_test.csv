@@ -1,0 +1,5 @@
+FN:FP cost ratio (illustrative),model_cost,never_flag_cost,flag_all_cost
+1,19,51,1450
+5,39,255,1450
+10,64,510,1450
+20,114,1020,1450
